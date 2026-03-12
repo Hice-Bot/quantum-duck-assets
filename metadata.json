@@ -1,0 +1,10 @@
+{
+  "name": "Quantum Duck",
+  "symbol": "QDUCK",
+  "description": "The first duck to exist in multiple states of pump simultaneously.",
+  "image": "https://Hice-Bot.github.io/quantum-duck-assets/logo.png",
+  "properties": {
+    "files": [{ "uri": "https://Hice-Bot.github.io/quantum-duck-assets/logo.png", "type": "image/png" }],
+    "category": "image"
+  }
+}
