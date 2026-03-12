@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Duck (QDUCK) | The First Multi-State Meme Coin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --secondary: #bd00ff;
+            --bg-dark: #0a0a0f;
+            --glass-bg: rgba(20, 20, 30, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(189, 0, 255, 0.15) 0%, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .buy-btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(189, 0, 255, 0.6);
+        }
+
+        .hero {
+            padding: 12rem 5% 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 100vh;
+            gap: 2rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: slideUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0a0b0;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-img {
+            max-width: 500px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.3);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glow-ring {
+            position: absolute;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255,255,255,0.1);
+            animation: spin 20s linear infinite;
+            z-index: -1;
+        }
+        
+        .glow-ring::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .gallery-section {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(189, 0, 255, 0.2);
+            border-color: rgba(189, 0, 255, 0.5);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: 0.5s;
+        }
+
+        .gallery-card:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .card-title {
+            margin-top: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .card-desc {
+            color: #888;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .stats-banner {
+            display: flex;
+            justify-content: space-around;
+            padding: 3rem 5%;
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.1), rgba(189, 0, 255, 0.1));
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            margin: 4rem 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: #a0a0b0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            color: #666;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 8rem;
+            }
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .stats-banner {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.png" alt="QDUCK Logo" class="nav-logo">
+            <div class="brand">QDUCK</div>
+        </div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#multiverse">The Multiverse</a>
+            <a href="#tokenomics">Tokenomics</a>
+        </div>
+        <a href="#" class="buy-btn">Buy QDUCK</a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>The First <br><span class="highlight">Multi-State</span><br> Meme Coin.</h1>
+            <p>Quantum Duck (QDUCK) isn't just a token. It exists in multiple states of pump simultaneously. Until you check your wallet, the chart is both up and down. Powered by Solana's lightning speed.</p>
+            <a href="#" class="buy-btn" style="display:inline-block; padding: 1rem 2.5rem; font-size: 1.1rem;">Join the Flock</a>
+        </div>
+        <div class="hero-image-container">
+            <div class="glow-ring"></div>
+            <img src="logo.png" alt="Quantum Duck Hero" class="hero-img">
+        </div>
+    </header>
+
+    <div class="stats-banner" id="tokenomics">
+        <div class="stat">
+            <div class="stat-value">1B</div>
+            <div class="stat-label">Total Supply</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">0%</div>
+            <div class="stat-label">Buy/Sell Tax</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value">Burnt</div>
+            <div class="stat-label">Liquidity</div>
+        </div>
+    </div>
+
+    <section class="gallery-section" id="multiverse">
+        <h2 class="section-title">Explore the <span class="highlight">Duck Multiverse</span></h2>
+        <div class="gallery">
+            <div class="gallery-card">
+                <img src="lab.png" alt="Scientist Duck" class="gallery-img">
+                <div class="card-title">The Theorist</div>
+                <div class="card-desc">Calculating the precise mathematics of the ultimate pump.</div>
+            </div>
+            <div class="gallery-card">
+                <img src="space.png" alt="Cosmic Duck" class="gallery-img">
+                <div class="card-title">The Voyager</div>
+                <div class="card-desc">Traversing wormholes to bring liquidity from parallel dimensions.</div>
+            </div>
+            <div class="gallery-card">
+                <img src="cyber.png" alt="Cyber Duck" class="gallery-img">
+                <div class="card-title">The Node</div>
+                <div class="card-desc">Validating transactions on the solana blockchain at lightspeed.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Quantum Duck (QDUCK). Not financial advice. Just quantum physics.</p>
+    </footer>
+
+    <script>
+        // Add subtle parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.querySelector('.hero-img').style.transform = `translate(${x * 20 - 10}px, ${y * 20 - 10}px)`;
+        });
+    </script>
+</body>
+</html>
